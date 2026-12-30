@@ -24,7 +24,7 @@ export const TopBar = (props: ITopBarProps) => {
 
   const containerClassName = `
     min-h-8 flex items-center justify-between p-md 
-    bg-bg-base-1 dark:bg-dark-bg-base-1 text-on-bg-base-1 dark:text-dark-on-bg-base-1
+    bg-bg-base-1 text-on-bg-base-1
     ${className}
   `
 

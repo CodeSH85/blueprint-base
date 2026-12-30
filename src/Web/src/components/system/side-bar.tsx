@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button'
+import { cn } from '@/utils'
 
 interface ISideBarProps {
   className?: string
@@ -15,14 +16,13 @@ export const SideBar = (props: ISideBarProps) => {
 
   return (
     <div
-      className={
-        [
-          `bg-bg-base-1 dark:bg-dark-bg-base-1 text-on-bg-base-1 dark:text-dark-on-bg-base-1 ${className}
-            p-md transition-all duration-150 ease-in max-w-48
-          `
-        ]
-          .join(' ')
-      }
+      className={cn(
+        `
+        h-full
+        bg-bg-base-1 text-on-bg-base-1
+        p-md transition-all duration-150 ease-in max-w-48
+        `, className
+      )}
     >
       {
         modules.map(module => {

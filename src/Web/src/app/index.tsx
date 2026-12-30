@@ -45,13 +45,13 @@ function Home() {
   ]
 
   return (
-    <main className="flex flex-col root">
+    <main className="flex flex-col root h-full">
       <TopBar items={topBarItems}></TopBar>
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex grow overflow-hidden">
         <SideBar
           expand={isExpanded}
-          modules={modules}
-        ></SideBar>
+          modules={modules}>
+        </SideBar>
         <div className="flex-1 p-md overflow-hidden">
           <Container>
             <TestComponent></TestComponent>

@@ -19,7 +19,7 @@ const Checkbox = (props: ICheckBoxProps) => {
   const defaultId = useId()
 
   const inputClass = cn(
-    'w-4 h-4 appearance-none flex items-center justify-center bg-base-2 dark:bg-dark-bg-base-2 border border-on-bg-base-2 dark:border-dark-on-bg-base-2',
+    'w-4 h-4 appearance-none flex items-center justify-center bg-bg-base-2 border border-on-bg-base-2',
     propClassName
   )
 
@@ -35,7 +35,7 @@ const Checkbox = (props: ICheckBoxProps) => {
         {...otherProps}
         id={id ?? defaultId}
       >
-        <RawCheckbox.Indicator className='text-on-bg-base-2 dark:text-dark-on-bg-base-2'>
+        <RawCheckbox.Indicator className='text-on-bg-base-2'>
           {
             indeterminate
               ? <MdIndeterminateCheckBox></MdIndeterminateCheckBox>

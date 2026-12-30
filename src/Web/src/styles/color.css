@@ -1,5 +1,170 @@
 :root {
-  --color-primary: #0e5df0;
-  --color-primary-dark: #3730a3;
-  --color-primary-light: #6366f1;
+  /* gray */
+  --color-raw-gray-50: #F3F3F3;
+  --color-raw-gray-100: #E6E6E6;
+  --color-raw-gray-150: #D4D4D4;
+  --color-raw-gray-200: #C9C9C9;
+  --color-raw-gray-300: #ADADAD;
+  --color-raw-gray-400: #919191;
+  --color-raw-gray-500: #757575;
+  --color-raw-gray-600: #5C5C5C;
+  --color-raw-gray-700: #464646;
+  --color-raw-gray-800: #2F2F2F;
+  --color-raw-gray-900: #232323;
+
+  /* cool gray */
+  --color-raw-cool-gray-50: #F2F4F5;
+  --color-raw-cool-gray-100: #E4E5E7;
+  --color-raw-cool-gray-150: #D2D4D5;
+  --color-raw-cool-gray-200: #C6CACE;
+  --color-raw-cool-gray-300: #AAAEB1;
+  --color-raw-cool-gray-400: #8D9297;
+  --color-raw-cool-gray-500: #71767A;
+  --color-raw-cool-gray-600: #545D64;
+  --color-raw-cool-gray-700: #3D4852;
+  --color-raw-cool-gray-800: #2B3034;
+  --color-raw-cool-gray-900: #1F2327;
+
+  /* warm gray */
+  --color-raw-warm-gray-50: #F4F4F0;
+  --color-raw-warm-gray-100: #E6E6E2;
+  --color-raw-warm-gray-150: #D7D7D5;
+  --color-raw-warm-gray-200: #CAC9C0;
+  --color-raw-warm-gray-300: #AFAEA2;
+  --color-raw-warm-gray-400: #929285;
+  --color-raw-warm-gray-500: #77766A;
+  --color-raw-warm-gray-600: #5D5D52;
+  --color-raw-warm-gray-700: #474742;
+  --color-raw-warm-gray-800: #302F2B;
+  --color-raw-warm-gray-900: #232322;
+
+  /* cyan */
+  --color-raw-cyan-50: #E8F7F9;
+  --color-raw-cyan-100: #CCECF2;
+  --color-raw-cyan-150: #AEDFE8;
+  --color-raw-cyan-200: #92D4E0;
+  --color-raw-cyan-300: #5DBBCB;
+  --color-raw-cyan-400: #379EAF;
+  --color-raw-cyan-500: #198493;
+  --color-raw-cyan-600: #1E6570;
+  --color-raw-cyan-700: #274D54;
+  --color-raw-cyan-800: #223236;
+  --color-raw-cyan-900: #1D2426;
+
+  /* blue */
+  --color-raw-blue-50: #EFF4FA;
+  --color-raw-blue-100: #DAE8F6;
+  --color-raw-blue-150: #C6DBF0;
+  --color-raw-blue-200: #ADCCED;
+  --color-raw-blue-300: #7AB1E9;
+  --color-raw-blue-400: #5795D3;
+  --color-raw-blue-500: #1E78C6;
+  --color-raw-blue-600: #265F94;
+  --color-raw-blue-700: #24496D;
+  --color-raw-blue-800: #18314A;
+  --color-raw-blue-900: #1E232A;
+
+  /* indigo */
+  --color-raw-indigo-50: #F1F3FC;
+  --color-raw-indigo-100: #E0E6FB;
+  --color-raw-indigo-150: #CBD2F6;
+  --color-raw-indigo-200: #BCC7F8;
+  --color-raw-indigo-300: #9DABEC;
+  --color-raw-indigo-400: #7E8CDD;
+  --color-raw-indigo-500: #5D6ACC;
+  --color-raw-indigo-600: #4750BA;
+  --color-raw-indigo-700: #353C88;
+  --color-raw-indigo-800: #252B52;
+  --color-raw-indigo-900: #20222B;
+
+  /* purple */
+  --color-raw-purple-50: #F4F2FA;
+  --color-raw-purple-100: #E8E4FA;
+  --color-raw-purple-150: #DAD3F3;
+  --color-raw-purple-200: #CCC4EB;
+  --color-raw-purple-300: #B3A4E5;
+  --color-raw-purple-400: #9A85D4;
+  --color-raw-purple-500: #7E5EC5;
+  --color-raw-purple-600: #6746AB;
+  --color-raw-purple-700: #4D3384;
+  --color-raw-purple-800: #332455;
+  --color-raw-purple-900: #251D3A;
+
+  /* magenta */
+  --color-raw-magenta-50: #F9F1F4;
+  --color-raw-magenta-100: #F6E1E9;
+  --color-raw-magenta-150: #ECC6D4;
+  --color-raw-magenta-200: #EFBBCF;
+  --color-raw-magenta-300: #E695B8;
+  --color-raw-magenta-400: #DE6BA0;
+  --color-raw-magenta-500: #B6477D;
+  --color-raw-magenta-600: #913F66;
+  --color-raw-magenta-700: #6A304B;
+  --color-raw-magenta-800: #442332;
+  --color-raw-magenta-900: #2D1E24;
+
+  /* red */
+  --color-raw-red-50: #FBF1EF;
+  --color-raw-red-100: #F8E1DE;
+  --color-raw-red-150: #F2CAC4;
+  --color-raw-red-200: #F7BAB5;
+  --color-raw-red-300: #F2938C;
+  --color-raw-red-400: #E46D66;
+  --color-raw-red-500: #C34341;
+  --color-raw-red-600: #9B3F3B;
+  --color-raw-red-700: #6F302D;
+  --color-raw-red-800: #49221F;
+  --color-raw-red-900: #341B19;
+
+  /* orange */
+  --color-raw-orange-50: #FAF2ED;
+  --color-raw-orange-100: #F5E2D6;
+  --color-raw-orange-150: #EFCEB8;
+  --color-raw-orange-200: #F7BC95;
+  --color-raw-orange-300: #EE995C;
+  --color-raw-orange-400: #DA7826;
+  --color-raw-orange-500: #A56332;
+  --color-raw-orange-600: #7C5336;
+  --color-raw-orange-700: #584132;
+  --color-raw-orange-800: #392C23;
+  --color-raw-orange-900: #2B201A;
+
+  /* yellow */
+  --color-raw-yellow-50: #FFF2D8;
+  --color-raw-yellow-100: #FCE3AF;
+  --color-raw-yellow-150: #F8D281;
+  --color-raw-yellow-200: #F3C14B;
+  --color-raw-yellow-300: #D1A748;
+  --color-raw-yellow-400: #AC8D49;
+  --color-raw-yellow-500: #8C7137;
+  --color-raw-yellow-600: #6A5A39;
+  --color-raw-yellow-700: #4F4531;
+  --color-raw-yellow-800: #342F24;
+  --color-raw-yellow-900: #24231F;
+
+  /* green */
+  --color-raw-green-50: #F0F7DF;
+  --color-raw-green-100: #E1E9CC;
+  --color-raw-green-150: #CDD9AD;
+  --color-raw-green-200: #C0CF94;
+  --color-raw-green-300: #A3B46D;
+  --color-raw-green-400: #869947;
+  --color-raw-green-500: #6D7E2D;
+  --color-raw-green-600: #55612A;
+  --color-raw-green-700: #434B28;
+  --color-raw-green-800: #2D3122;
+  --color-raw-green-900: #22231F;
+
+  /* mint */
+  --color-raw-mint-50: #E1FAEE;
+  --color-raw-mint-100: #CAEFDD;
+  --color-raw-mint-150: #B3E5CD;
+  --color-raw-mint-200: #93D9BA;
+  --color-raw-mint-300: #58BF97;
+  --color-raw-mint-400: #38A37C;
+  --color-raw-mint-500: #268866;
+  --color-raw-mint-600: #1C694D;
+  --color-raw-mint-700: #1B523D;
+  --color-raw-mint-800: #18362A;
+  --color-raw-mint-900: #172720;
 }

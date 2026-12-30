@@ -91,8 +91,8 @@ export const DialogContent = (props) => {
   const { overlay, description } = useContext(DialogContext)
 
   const dialogContentClassName = `
-    fixed text-on-base-bg-1 dark:text-dark-on-bg-base-1
-    bg-bg-base-2 dark:bg-dark-bg-base-2 w-90vw top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 p-md rounded-md
+    fixed text-on-bg-base-1
+    bg-bg-base-2 w-90vw top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 p-md rounded-md
   `
 
   const dialogOverlayClassName = `

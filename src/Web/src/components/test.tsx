@@ -61,7 +61,7 @@ export const TestComponent = () => {
           <MdHome className='text-xl'></MdHome>
         </Button>
       </div>
-      <div className="bg-bg-base-2 dark:bg-dark-bg-base-2 flex-1">
+      <div className="bg-bg-base-2 flex-1">
         {value || 'select a value'}
       </div>
       <div className="flex items-center gap-md">
