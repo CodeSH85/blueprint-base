@@ -1,7 +1,5 @@
-using Part;
-using Part.Models;
-using Part.Endpoints;
-using Part.Services;
+using BlueprintBase.Api.Data;
+using BlueprintBase.Api.Features.Parts;
 using Microsoft.EntityFrameworkCore;
 using Npgsql.EntityFrameworkCore.PostgreSQL;
 using Scalar.AspNetCore;
@@ -25,7 +23,7 @@ builder.Services.AddCors(options =>
 );
 });
 
-builder.Services.AddDbContext<PartItemDbContext>(options =>
+builder.Services.AddDbContext<AppDbContext>(options =>
 	options.UseNpgsql(connectionString)
 );
 
@@ -46,7 +44,7 @@ if (app.Environment.IsDevelopment())
 	app.MapScalarApiReference();
 }
 
-app.MapPartItemEndpoints();
+app.MapPartEndpoints();
 
 app.UseCors();
 

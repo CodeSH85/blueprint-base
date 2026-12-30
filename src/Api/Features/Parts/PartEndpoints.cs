@@ -1,11 +1,8 @@
-using Part.Services;
-using Part.Models;
+namespace BlueprintBase.Api.Features.Parts;
 
-namespace Part.Endpoints;
-
-public static class PartItemEndpoints
+public static class PartEndpoints
 {
-  public static void MapPartItemEndpoints(this WebApplication app)
+  public static void MapPartEndpoints(this WebApplication app)
   {
     var partMapGroup = app.MapGroup("/parts");
 

@@ -1,10 +1,11 @@
 using Microsoft.EntityFrameworkCore;
-using Part.Models;
-namespace Part.Services;
+using BlueprintBase.Api.Data;
 
-public class PartService(PartItemDbContext context)
+namespace BlueprintBase.Api.Features.Parts;
+
+public class PartService(AppDbContext context)
 {
-	private readonly PartItemDbContext _context = context;
+	private readonly AppDbContext _context = context;
 
 	public async Task<List<PartItem>> GetAllPartsAsync()
 	{

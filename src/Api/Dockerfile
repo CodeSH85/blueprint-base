@@ -8,17 +8,17 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS build
 WORKDIR /src
 
 # Copy project file and restore as distinct layers
-COPY src/Services/Part/Part.csproj Services/Part/
-RUN dotnet restore "Services/Part/Part.csproj"
+COPY src/Api/Api.csproj Api/
+RUN dotnet restore "Api/Api.csproj"
 
 # Copy source code and publish app
-COPY src/Services/ Services/
-WORKDIR "/src/Services/Part"
+COPY src/Api/ Api/
+WORKDIR "/src/Api"
 
 FROM build AS publish
-RUN dotnet publish "Part.csproj" -c Release -o /app/publish
+RUN dotnet publish "Api.csproj" -c Release -o /app/publish
 
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "Part.dll"]
+ENTRYPOINT ["dotnet", "Api.dll"]

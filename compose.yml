@@ -15,7 +15,7 @@ services:
     image: blueprint-base:latest
     build:
       context: .
-      dockerfile: src/Services/Part/dockerfile
+      dockerfile: src/Api/Dockerfile
     ports:
       - "5001:8080"
     environment:
