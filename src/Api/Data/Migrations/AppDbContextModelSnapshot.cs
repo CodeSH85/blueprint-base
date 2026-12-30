@@ -4,14 +4,14 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using Part;
+using BlueprintBase.Api.Data;
 
 #nullable disable
 
-namespace Part.Migrations
+namespace BlueprintBase.Api.Data.Migrations
 {
-    [DbContext(typeof(PartItemDbContext))]
-    partial class PartItemDbContextModelSnapshot : ModelSnapshot
+    [DbContext(typeof(AppDbContext))]
+    partial class AppDbContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
@@ -22,7 +22,7 @@ namespace Part.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Part.Models.PartItem", b =>
+            modelBuilder.Entity("BlueprintBase.Api.Features.Parts.PartItem", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -61,14 +61,14 @@ namespace Part.Migrations
                     b.ToTable("PartItems");
                 });
 
-            modelBuilder.Entity("Part.Models.PartItem", b =>
+            modelBuilder.Entity("BlueprintBase.Api.Features.Parts.PartItem", b =>
                 {
-                    b.HasOne("Part.Models.PartItem", null)
+                    b.HasOne("BlueprintBase.Api.Features.Parts.PartItem", null)
                         .WithMany("ChildPartItem")
                         .HasForeignKey("PartItemId");
                 });
 
-            modelBuilder.Entity("Part.Models.PartItem", b =>
+            modelBuilder.Entity("BlueprintBase.Api.Features.Parts.PartItem", b =>
                 {
                     b.Navigation("ChildPartItem");
                 });

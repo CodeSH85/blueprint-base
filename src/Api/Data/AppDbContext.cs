@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using Part.Models;
+using BlueprintBase.Api.Features.Parts;
 
-namespace Part;
+namespace BlueprintBase.Api.Data;
 
-public class PartItemDbContext(DbContextOptions<PartItemDbContext> options) : DbContext(options)
+public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
   public DbSet<PartItem> PartItems { get; set; } = null!;
 

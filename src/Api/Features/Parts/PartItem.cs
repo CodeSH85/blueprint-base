@@ -1,4 +1,5 @@
-namespace Part.Models;
+namespace BlueprintBase.Api.Features.Parts;
+
 public class PartItem(string name)
 {
   public int Id { get; set; }
