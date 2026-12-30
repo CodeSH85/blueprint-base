@@ -29,9 +29,9 @@ const SelectTrigger = (props: ISelectTriggerProps) => {
     `
     min-w-32 w-fit px-2 py-1 flex items-center justify-between leading-none whitespace-nowrap gap-1.5 
     outline-none select-none
-    focus-visible:bg-base-3 focus-visible:bg-base-3 
-    bg-bg-base-3 dark:bg-dark-bg-base-3 
-    text-on-bg-base-3 dark:text-dark-on-bg-base-3 
+    focus-visible:bg-bg-base-3 
+    bg-bg-base-3 
+    text-on-bg-base-3 
     disabled:text-on-bg-base-2 data-disabled:bg-bg-base-2
     `,
     className
@@ -84,7 +84,7 @@ const SelectContent = (props: ISelectContentProps) => {
             `
               min-w-(--anchor-width) origin-(--transform-origin) w-fit data-[side=none]:min-w-(--anchor-width)
               max-h-(--available-height)
-              group bg-bg-base-3 dark:bg-dark-bg-base-3 ease-out py-1
+              group bg-bg-base-3 ease-out py-1
             `,
             className
           )}
@@ -122,8 +122,8 @@ const SelectItem = (props: RawSelect.Item.Props) => {
     `
       w-full px-2 py-1 flex justify-between items-center gap-1.5
       select-none cursor-pointer data-disabled:pointer-events-none data-highlighted:outline-none 
-      text-on-bg-base-3 dark:text-dark-on-bg-base-3 
-      data-highlighted:bg-bg-base-1 dark:data-highlighted:bg-dark-bg-base-1 
+      text-on-bg-base-3 
+      data-highlighted:bg-bg-base-1 
       data-disabled:text-slate-500
     `,
     className
@@ -141,7 +141,7 @@ const SelectItem = (props: RawSelect.Item.Props) => {
       <RawSelect.ItemIndicator
         render={
           <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center">
-            <MdCheck className='text-on-bg-base-3 dark:text-dark-on-bg-base-3'></MdCheck>
+            <MdCheck className='text-on-bg-base-3'></MdCheck>
           </span>
         }
       >

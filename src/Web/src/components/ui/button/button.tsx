@@ -18,8 +18,8 @@ const buttonVariants = cva(
   {
     variants: {
       color: {
-        primary: 'bg-primary text-on-primary dark:bg-dark-primary dark:text-on-primary hover:bg-hover-primary dark:hover:bg-dark-hover-primary',
-        secondary: 'bg-secondary text-on-secondary dark:bg-dark-secondary hover:bg-hover-secondary dark:hover:bg-dark-hover-secondary',
+        primary: 'bg-primary text-on-primary hover:bg-primary-hover',
+        secondary: 'bg-secondary text-on-secondary hover:bg-secondary-hover',
         success: 'bg-success',
         error: 'bg-error text-on-error',
         current: 'bg-current',

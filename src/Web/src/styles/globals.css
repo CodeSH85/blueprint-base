@@ -1,122 +1,115 @@
 @import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Global */
+/*
+  Semantic tokens. Light and dark differ only here, so components use a single
+  class (e.g. `bg-primary`) and never need a `dark:` counterpart for colors.
+*/
+:root {
+  --primary: oklch(51.665% 0.22169 261.818);
+  --primary-hover: oklch(47.291% 0.18313 261.414);
+  --on-primary: oklch(98.8% 0.017 261.818);
+
+  --secondary: oklch(71.277% 0.13632 234.163);
+  --secondary-hover: oklch(73.068% 0.13529 233.503);
+  --on-secondary: oklch(98.8% 0.017 234.163);
+
+  --info: oklch(58.096% 0.16974 255.95);
+  --on-info: oklch(98.8% 0.017 255.95);
+
+  --success: oklch(70.079% 0.22035 140.117);
+  --on-success: oklch(98.8% 0.017 140.117);
+
+  --error: oklch(49.902% 0.1901 18.023);
+  --on-error: oklch(98.8% 0.017 19.902);
+
+  --bg-layer-1: oklch(91.887% 0.0001 271.152);
+
+  --bg-base-1: oklch(86.995% 0.0001 271.152);
+  --bg-base-2: oklch(96.094% 0.00606 224.225);
+  --bg-base-3: oklch(98.8% 0.017 261.818);
+  --on-bg-base-1: oklch(30.519% 0.00003 271.152);
+  --on-bg-base-2: oklch(30.519% 0.00003 271.152);
+  --on-bg-base-3: oklch(30.519% 0.00003 271.152);
+
+  --input-border: oklch(86.158% 0.0055 16.285);
+}
+
+.dark {
+  --primary: oklch(56.609% 0.1446 247.789);
+  --primary-hover: oklch(51.665% 0.22169 261.818);
+  --on-primary: oklch(22.254% 0.00194 286.054);
+
+  --secondary-hover: oklch(75.19% 0.13381 232.975);
+
+  --bg-layer-1: oklch(31.714% 0.00004 271.152);
+
+  --bg-base-1: oklch(27.274% 0.00003 271.152);
+  --bg-base-2: oklch(33.207% 0.00599 258.438);
+  --bg-base-3: oklch(36.002% 0.00004 271.152);
+  --on-bg-base-1: oklch(90.079% 0.00003 271.152);
+  --on-bg-base-2: oklch(90.079% 0.00003 271.152);
+  --on-bg-base-3: oklch(90.079% 0.00003 271.152);
+
+  --input-border: oklch(58.971% 0.00007 271.152);
+}
+
+/* `inline` makes utilities reference the tokens above directly. */
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-on-secondary: var(--on-secondary);
+
+  --color-info: var(--info);
+  --color-on-info: var(--on-info);
+
+  --color-success: var(--success);
+  --color-on-success: var(--on-success);
+
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+
+  --color-bg-layer-1: var(--bg-layer-1);
+
+  --color-bg-base-1: var(--bg-base-1);
+  --color-bg-base-2: var(--bg-base-2);
+  --color-bg-base-3: var(--bg-base-3);
+  --color-on-bg-base-1: var(--on-bg-base-1);
+  --color-on-bg-base-2: var(--on-bg-base-2);
+  --color-on-bg-base-3: var(--on-bg-base-3);
+
+  --color-input-border: var(--input-border);
+}
+
 @theme {
-  --color-primary: oklch(51.665% 0.22169 261.818);
-  --color-on-primary: oklch(98.8% 0.017 261.818);
-  --color-hover-primary: oklch(47.291% 0.18313 261.414);
-
-  --color-secondary: oklch(71.277% 0.13632 234.163);
-  --color-on-secondary: oklch(98.8% 0.017 234.163);
-  --color-hover-secondary: oklch(73.068% 0.13529 233.503);
-
-  --color-info: oklch(58.096% 0.16974 255.95);
-  --color-on-info: oklch(98.8% 0.017 255.95);
-  --color-hover-secondary: oklch(58.096% 0.16974 255.95);
-
-  --color-success: oklch(70.079% 0.22035 140.117);
-  --color-on-success: oklch(98.8% 0.017 140.117);
-  --color-hover-secondary: oklch(70.079% 0.22035 140.117);
-
-  --color-error: oklch(49.902% 0.1901 18.023);
-  --color-on-error: oklch(98.8% 0.017 19.902);
-  --color-hover-error: oklch(49.902% 0.1901 18.023);
-
-  --color-bg-layer-1: oklch(85.025% 0.00654 255.716);
-  --color-hover-layer-1: oklch(85.025% 0.00654 255.716);
-  --color-on-layer-1: oklch(30.519% 0.00003 271.152);
-
-  --color-bg-layer-2: oklch(93.819% 0.01023 229.3);
-  --color-on-layer-2: oklch(30.519% 0.00003 271.152);
-
-  --color-bg-layer-3: oklch(98.8% 0.017 261.818);
-  --color-on-layer-3: oklch(30.519% 0.00003 271.152);
-
-  --color-bg-base-1: oklch(92.551% 0.00908 214.903);
-  --color-hover-bg-base-1: oklch(92.551% 0.00908 214.903);
-  --color-active-bg-base-1: oklch(92.551% 0.00908 214.903);
-  --color-selected-bg-base-1: oklch(92.551% 0.00908 214.903);
-  --color-on-bg-base-1: oklch(30.519% 0.00003 271.152);
-
-  --color-bg-base-2: oklch(96.094% 0.00606 224.225);
-  --color-on-bg-base-2: oklch(30.519% 0.00003 271.152);
-
-  --color-bg-base-3: oklch(98.8% 0.017 261.818);
-  --color-on-bg-base-3: oklch(30.519% 0.00003 271.152);
-
-  /** DarK Mode Color */
-  --color-dark-primary: oklch(55.734% 0.15348 250.4);
-  --color-dark-hover-primary: oklch(62.609% 0.1446 247.789);
-
-  --color-dark-secondary: oklch(71.277% 0.13632 234.163);
-  --color-dark-hover-secondary: oklch(75.19% 0.13381 232.975);
-
-  --color-dark-info: oklch(58.096% 0.16974 255.95);
-  --color-dark-success: oklch(70.079% 0.22035 140.117);
-  --color-dark-error: oklch(49.902% 0.1901 18.023);
-
-  --color-dark-bg-layer-1: oklch(22.254% 0.00194 286.054);
-  --color-dark-bg-layer-2: oklch(27.313% 0.00185 286.033);
-  --color-dark-bg-layer-3: oklch(51.734% 0.03211 271.152);
-
-  --color-dark-on-layer-1: oklch(90.079% 0.00003 271.152);
-  --color-dark-on-layer-2: oklch(90.079% 0.00003 271.152);
-  --color-dark-on-layer-3: oklch(90.079% 0.00003 271.152);
-
-  --color-dark-bg-base-1: oklch(29.43% 0.00541 285.979);
-  --color-dark-bg-base-2: oklch(33.207% 0.00599 258.438);
-  --color-dark-bg-base-3: oklch(36.002% 0.00004 271.152);
-
-  --color-dark-on-bg-base-1: oklch(90.079% 0.00003 271.152);
-  --color-dark-on-bg-base-2: oklch(90.079% 0.00003 271.152);
-  --color-dark-on-bg-base-3: oklch(90.079% 0.00003 271.152);
-
-  --color-current: currentColor;
-
   --spacing-sm: 0.25rem;
   --spacing-md: 0.5rem;
   --spacing-lg: 1rem;
 
-  --rounded-sm: 0.125rem;
-  --rounded-md: 0.25rem;
-  --rounded-lg: 0.5rem;
-
-  --color-input-border: oklch(86.158% 0.0055 16.285);
-  --color-dark-input-border: oklch(58.971% 0.00007 271.152);
-
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.5rem;
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+    border-color: var(--input-border);
   }
 }
 
-html {
-  width: 100vw;
-  height: 100vh;
-}
-body {
-  width: 100%;
-  height: 100%;
-}
-main {
+html, body {
   width: 100%;
   height: 100%;
 }
 .root {
   isolation: isolate;
+  min-height: 100vh;
 }

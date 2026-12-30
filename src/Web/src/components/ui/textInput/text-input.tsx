@@ -8,9 +8,9 @@ const inputVariants = cva(
   `
     block w-full min-w-0 rounded-md bg-white/5 py-0.5 px-1 text-md transition-colors
     focus:outline-hidden 
-    border border-input-border dark:border-dark-input-border
+    border border-input-border
     outline-none focus-visible:border-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 
-    dark:bg-dark-bg-base-1 dark:text-white 
+    dark:bg-bg-base-1 dark:text-white 
     data-focus:outline-white/25 dark:disabled:bg-input/80 
     disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm
     dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40

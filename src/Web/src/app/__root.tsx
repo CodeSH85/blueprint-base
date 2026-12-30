@@ -40,7 +40,7 @@ function RootLayout() {
       <head>
         <HeadContent />
       </head>
-      <body className='bg-bg-layer-1 dark:bg-dark-bg-layer-1'>
+      <body className='bg-bg-layer-1'>
         <Outlet />
         <Scripts />
       </body>
