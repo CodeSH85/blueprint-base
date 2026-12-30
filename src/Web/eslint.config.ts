@@ -3,9 +3,11 @@ import globals from 'globals'
 import tseslint from 'typescript-eslint'
 import pluginReact from 'eslint-plugin-react'
 import stylistic from '@stylistic/eslint-plugin'
-import { defineConfig } from 'eslint/config'
+import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
+  // Generated code: shadcn/ui components and the TanStack route tree
+  globalIgnores(['src/components/ui/**', 'src/lib/utils.ts', 'src/routeTree.gen.ts', 'dist/**']),
   {
     files: ['**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
     plugins: {

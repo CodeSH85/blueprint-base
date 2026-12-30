@@ -3,8 +3,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { TestComponent } from '@/components/test'
 import { SideBar } from '@/components/system/side-bar'
 import { TopBar } from '@/components/system/top-bar'
-import { Container } from '@/components/ui/container'
-import { MdDashboard, MdMenu, MdMenuOpen } from 'react-icons/md'
+import { FolderOpen, LayoutDashboard, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 
 export const Route = createFileRoute('/')({
   component: Home
@@ -15,12 +14,12 @@ function Home() {
     {
       name: 'Dashboard',
       key: 'dashboard',
-      icon: <MdDashboard></MdDashboard>
+      icon: <LayoutDashboard />
     },
     {
       name: 'Browse',
       key: 'browse',
-      icon: <MdDashboard></MdDashboard>
+      icon: <FolderOpen />
     }
   ]
 
@@ -28,34 +27,20 @@ function Home() {
 
   const topBarItems = [
     {
-      key: 'home',
-      image: '',
-      type: 'button' as const
-    },
-    {
       key: 'sidebarToggle',
-      icon: isExpanded ? <MdMenuOpen></MdMenuOpen> : <MdMenu></MdMenu>,
-      type: 'button' as const,
-      events: {
-        onClick: () => {
-          setIsExpanded(!isExpanded)
-        }
-      }
+      label: 'Toggle sidebar',
+      icon: isExpanded ? <PanelLeftClose /> : <PanelLeftOpen />,
+      onClick: () => setIsExpanded(!isExpanded)
     }
   ]
 
   return (
     <main className="flex flex-col root h-full">
-      <TopBar items={topBarItems}></TopBar>
+      <TopBar items={topBarItems} />
       <div className="flex grow overflow-hidden">
-        <SideBar
-          expand={isExpanded}
-          modules={modules}>
-        </SideBar>
-        <div className="flex-1 p-md overflow-hidden">
-          <Container>
-            <TestComponent></TestComponent>
-          </Container>
+        <SideBar expand={isExpanded} modules={modules} />
+        <div className="flex-1 p-4 overflow-auto">
+          <TestComponent />
         </div>
       </div>
     </main>
