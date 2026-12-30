@@ -1,118 +1,111 @@
 import { useState } from 'react'
+import { House } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Dialog } from '@/components/ui/dialog'
 import { Checkbox } from '@/components/ui/checkbox'
-import { Select } from '@/components/ui/select'
-import { TextInput } from '@/components/ui/textInput'
-import { MdHome } from 'react-icons/md'
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger
+} from '@/components/ui/dialog'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from '@/components/ui/select'
 
-const formFields = {
-  isDisabled: false,
-  isReadonly: false
-}
+const selectItems = [
+  { label: 'test 1', value: 'test1' },
+  { label: 'test 2', value: 'test2', disabled: true },
+  { label: 'test 3', value: 'test3' },
+  { label: 'test 4', value: 'test4' }
+]
 
 export const TestComponent = () => {
-  const [form, setForm] = useState(formFields)
-
-  function setDisable(value: boolean) {
-    setForm({
-      ...form,
-      isDisabled: value
-    })
-  }
-  function setReadonly(value: boolean) {
-    setForm({
-      ...form,
-      isReadonly: value
-    })
-  }
-
+  const [isDisabled, setIsDisabled] = useState(false)
+  const [isReadonly, setIsReadonly] = useState(false)
   const [value, setValue] = useState<string | null>('test1')
 
-  function handleValueChange(newValue: string | null) {
-    setValue(newValue)
-  }
-
   return (
-    <div className="flex flex-col gap-md h-full">
-      <div className="flex gap-md">
-        <Button size='xs'>
-          Test Button xs
+    <div className='flex flex-col items-start gap-4'>
+      <div className='flex items-center gap-2'>
+        <Button size='xs'>Extra small</Button>
+        <Button size='sm'>Small</Button>
+        <Button>Default</Button>
+        <Button size='lg'>Large</Button>
+        <Button variant='secondary'>Secondary</Button>
+        <Button variant='outline'>Outline</Button>
+        <Button variant='destructive'>Destructive</Button>
+        <Button disabled>Disabled</Button>
+        <Button variant='ghost' size='icon' aria-label='Home'>
+          <House />
         </Button>
-        <Button size='sm'>
-          Test Button sm
-        </Button>
-        <Button color='secondary'>
-          Test Button md
-        </Button>
-        <Button color='error' size='lg'>
-          Test Button lg
-        </Button>
-        <Button color='success' size='xl'>
-          Test Button xl
-        </Button>
-        <Button disabled size='xl'>
-          Test Button xl
-        </Button>
-        <Button variant='text' icon size='xl'>
-          <MdHome className='text-xl'></MdHome>
-        </Button>
-        <Button rounded='full' size='xl'>
-          <MdHome className='text-xl'></MdHome>
-        </Button>
-      </div>
-      <div className="bg-bg-base-2 flex-1">
-        {value || 'select a value'}
-      </div>
-      <div className="flex items-center gap-md">
-        <Checkbox
-          label='Disable'
-          checked={form.isDisabled}
-          onCheckedChange={setDisable}
-        />
-        <Checkbox
-          label='Readonly'
-          checked={form.isReadonly}
-          onCheckedChange={setReadonly}
-        />
       </div>
 
-      <div className="min-w-12">
+      <div className='flex items-center gap-4'>
+        <Label>
+          <Checkbox checked={isDisabled} onCheckedChange={setIsDisabled} />
+          Disable
+        </Label>
+        <Label>
+          <Checkbox checked={isReadonly} onCheckedChange={setIsReadonly} />
+          Readonly
+        </Label>
+      </div>
+
+      <div className='flex flex-col gap-2'>
+        <Label htmlFor='test-select'>Select Label</Label>
         <Select
+          items={selectItems}
           value={value}
-          disabled={form.isDisabled}
-          label={'Select Label'}
-          placeholder={'select placeholder'}
-          readOnly={form.isReadonly}
-          clearable
-          items={
-            [
-              { label: 'test 1', value: 'test1' },
-              { label: 'test 2', value: 'test2', disabled: true },
-              { label: 'test 3', value: 'test3' },
-              { label: 'test 4', value: 'test4' }
-            ]
-          }
-          onValueChange={handleValueChange}
+          onValueChange={setValue}
+          disabled={isDisabled}
+          readOnly={isReadonly}
         >
+          <SelectTrigger id='test-select' className='w-48'>
+            <SelectValue placeholder='Select a value' />
+          </SelectTrigger>
+          <SelectContent>
+            {
+              selectItems.map(item => (
+                <SelectItem key={item.value} value={item.value} disabled={item.disabled}>
+                  {item.label}
+                </SelectItem>
+              ))
+            }
+          </SelectContent>
         </Select>
+        <p className='text-sm text-muted-foreground'>Selected: {value ?? 'none'}</p>
       </div>
-      <div className="">
-        <TextInput
-          clearable
-        />
-      </div>
-      <Dialog
-        description='This is Dialog'
-        title='Dialog Title'
-      >
-        <Dialog.Trigger>
-          <Button>Open</Button>
-        </Dialog.Trigger>
-        <Dialog.Content>
-          <div className='min-w-80 min-h-50'>Test</div>
-          <Dialog.Footer />
-        </Dialog.Content>
+
+      <Input
+        className='max-w-sm'
+        aria-label='Test input'
+        placeholder='Type something'
+        disabled={isDisabled}
+        readOnly={isReadonly}
+      />
+
+      <Dialog>
+        <DialogTrigger render={<Button variant='outline' />}>Open dialog</DialogTrigger>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Dialog Title</DialogTitle>
+            <DialogDescription>This is Dialog</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <DialogClose render={<Button variant='outline' />}>Cancel</DialogClose>
+            <DialogClose render={<Button />}>OK</DialogClose>
+          </DialogFooter>
+        </DialogContent>
       </Dialog>
     </div>
   )
